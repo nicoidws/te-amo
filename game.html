@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mini juego de San Valentín">
+    <title>💕 Juego de Amor 💕</title>
+    <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+    <!-- Controles de Audio -->
+    <div class="audio-controls">
+        <button id="audio-toggle" class="audio-btn" title="Reproducir/Pausar música">
+            <span class="audio-icon">🔊</span>
+        </button>
+    </div>
+
+    <!-- Audio de fondo -->
+    <audio id="background-music" loop>
+        <source src="https://dn710106.ca.archive.org/0/items/happy-together-the-turtles-music/Happy%20Together%20-%20The%20Turtles.mp3" type="audio/mpeg">
+        Su navegador no soporta el elemento de audio.
+    </audio>
+
+    <div class="game-container">
+        <!-- Pantalla de inicio -->
+        <div id="start-screen" class="screen active">
+            <div class="start-content">
+                <h1 class="game-title">💕 Juego de Memoria 💕</h1>
+                <h2 class="game-subtitle">Papí te ama</h2>
+                <p class="game-description">Encuentra todas las parejas de corazones y descubre un mensaje especial</p>
+                <button id="start-button" class="btn-primary">
+                    <span>❤️ Comenzar Juego ❤️</span>
+                </button>
+                <div style="margin-top: 20px;">
+                    <a href="index.html" class="back-link">← Volver al inicio</a>
+                    <span style="margin: 0 10px; color: #ff69b4;">|</span>
+                    <a href="about.html" class="back-link" style="color: #ff69b4;">ℹ️ Acerca del Proyecto</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pantalla del juego -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="game-info">
+                    <div class="info-item">
+                        <span class="info-label">Movimientos:</span>
+                        <span id="moves-count" class="info-value">0</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Parejas:</span>
+                        <span id="pairs-count" class="info-value">0/8</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Tiempo:</span>
+                        <span id="timer" class="info-value">0:00</span>
+                    </div>
+                </div>
+                <button id="restart-button" class="btn-secondary">🔄 Reiniciar</button>
+            </div>
+
+            <div class="game-board" id="game-board">
+                <!-- Las cartas se generarán dinámicamente con JavaScript -->
+            </div>
+
+            <div class="game-messages" id="game-messages">
+                <!-- Mensajes motivacionales aparecerán aquí -->
+            </div>
+        </div>
+
+        <!-- Pantalla de victoria -->
+        <div id="victory-screen" class="screen">
+            <div class="victory-content">
+                <h1 class="victory-title">¡Felicidades mi amor! 💖</h1>
+                <div class="victory-stats">
+                    <p>⏱️ Tiempo: <span id="final-time">0:00</span></p>
+                    <p>🎯 Movimientos: <span id="final-moves">0</span></p>
+                </div>
+                <div class="love-message">
+                    <p class="message-text" id="special-message">
+                        "Así como encontraste todas las parejas en este juego,
+                        nosotros encontramos el amor perfecto el uno en el otro.
+                        Eres mi par perfecto, mi otra mitad.
+                        Te amo con todo mi corazón, Mayra Palleres. ❤️"
+                    </p>
+                </div>
+                <div class="victory-buttons">
+                    <button id="play-again-button" class="btn-primary">🎮 Jugar de Nuevo</button>
+                    <a href="index.html" class="btn-secondary">🏠 Volver al Inicio</a>
+                    <a href="about.html" class="btn-secondary" style="background: linear-gradient(135deg, #ff69b4 0%, #ffb6c1 100%);">ℹ️ Acerca del Proyecto</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contenedor de partículas de corazones -->
+        <div id="hearts-container" class="hearts-container"></div>
+    </div>
+
+    <script src="js/game.js"></script>
+</body>
+</html>
